@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Light System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Traffic Light Simulator</h2>
+    <div class="traffic-light">
+        <div id="red" class="light red"></div>
+        <div id="yellow" class="light yellow"></div>
+        <div id="green" class="light green"></div>
+    </div>
+    <button onclick="manualnext()">Next</button>
+    <script>
+    let currentLight = "red";
+    let timer;
+    function changeLight() {
+        document.getElementById("red").classList.remove("active");
+        document.getElementById("yellow").classList.remove("active");
+        document.getElementById("green").classList.remove("active");
+        if (currentLight === "red") {
+            currentLight = "green";
+        } else if (currentLight === "green") {
+            currentLight = "yellow";
+        } else {
+            currentLight = "red";
+        }
+        document.getElementById(currentLight).classList.add("active");
+        let delay;
+        if (currentLight === "red") delay = 5000;
+        else if (currentLight === "green") delay = 5000;
+        else delay = 2000;
+        timer = setTimeout(changeLight, delay);
+    }
+    window.onload = function () {
+        document.getElementById("red").classList.add("active");
+        timer = setTimeout(changeLight, 5000);
+    };
+    function manualNext() {
+        clearTimeout(timer);
+        changeLight();
+    }
+    </script>
+</body>
+</html>
